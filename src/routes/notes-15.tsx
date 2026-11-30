@@ -40,11 +40,11 @@ function Notes() {
           <div className="w-full text-left prose prose-invert max-w-none markdown-body">
             <ReactMarkdown remarkPlugins={[remarkMath]} rehypePlugins={[rehypeKatex]}>{content}</ReactMarkdown>
           </div>
-          <div className="inline-flex text-[12px] border border-border tracking-widest text-muted-foreground px-3 py-1">
+          <div className="flex gap-1 pt-5">
+            <p>Kalkulator iloczynów wektorów w notacji Diraca</p>
             <Link to={'/dirac-notation-lab'} className="flex items-center gap-1">
-                Zbadaj iloczyny skalarne/zewnętrzne popularnych ketów
-                <span className="text-primary hover:underline">
-                  tutaj.
+                <span className="text-tertiary hover:underline">
+                  kliknij mnie
                 </span>
             </Link>
           </div>

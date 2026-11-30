@@ -40,11 +40,11 @@ function Notes() {
           <div className="w-full text-left prose prose-invert max-w-none markdown-body">
             <ReactMarkdown remarkPlugins={[remarkMath]} rehypePlugins={[rehypeKatex]}>{content}</ReactMarkdown>
           </div>
-          <div className="inline-flex text-[12px] border border-border tracking-widest text-muted-foreground px-3 py-1">
+          <div className="flex gap-1 pt-5">
+            <p>Kalkulator dodawania punktów na krzywej eliptycznej zobacz</p>
             <Link to={'/ecc-calculator'} className="flex items-center gap-1">
-                Kalkulator dodawania punktów na krzywej eliptycznej do obczajenia
-                <span className="text-primary hover:underline">
-                  tutaj.
+                <span className="text-tertiary hover:underline">
+                  tutaj
                 </span>
             </Link>
           </div>

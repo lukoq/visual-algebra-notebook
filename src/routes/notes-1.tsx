@@ -41,11 +41,11 @@ function Notes() {
           <div className="w-full text-left space-y-4 text-foreground markdown-body">
             <ReactMarkdown remarkPlugins={[remarkMath]} rehypePlugins={[rehypeKatex]}>{content}</ReactMarkdown>
           </div>
-          <div className="inline-flex text-[12px] border border-border tracking-widest text-muted-foreground px-3 py-1">
+          <div className="flex gap-1 pt-5">
+            <p>Zobacz mapę homorfizmów dla wybranych grup</p>
             <Link to={'/homomorphisms'} className="flex items-center gap-1">
-                Kalkulator homomorfizmow dostepny
-                <span className="text-primary hover:underline">
-                  tutaj.
+                <span className="text-tertiary hover:underline">
+                  tutaj
                 </span>
             </Link>
           </div>
