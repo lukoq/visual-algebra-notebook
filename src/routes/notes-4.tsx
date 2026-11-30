@@ -40,6 +40,7 @@ function Notes() {
             <span className="h-1.5 w-1.5 rounded-full bg-success" />
             Github: lukoq
           </div>
+          <p className="text-[16px] text-tertiary">Elementy algebry wyższej: funkcja Eulera i jej właściwości</p>
           <div className="w-full text-left prose prose-invert max-w-none markdown-body">
                       <ReactMarkdown remarkPlugins={[remarkMath]} rehypePlugins={[rehypeKatex]}>{content}</ReactMarkdown>
           </div>

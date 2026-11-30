@@ -30,6 +30,7 @@
   --color-success-foreground: var(--success-foreground);
   --color-border: var(--border);
   --color-input: var(--input);
+  --color-tertiary: var(--tertiary);
   --color-ring: var(--ring);
   --color-sidebar: var(--sidebar);
   --color-sidebar-foreground: var(--sidebar-foreground);
@@ -81,6 +82,9 @@
   --input: oklch(0.31 0.015 80);
 
   --ring: oklch(0.72 0.17 72);
+
+  --tertiary: oklch(53% 0.26 273.0);
+
 
   /* Sidebar */
   --sidebar: oklch(0.18 0.015 80);
@@ -138,6 +142,9 @@
   --input: oklch(0.90 0.01 90);
 
   --ring: var(--primary);
+
+  --tertiary: oklch(41.0% 0.285 264.0);
+
 
   --sidebar: oklch(0.97 0.01 95);
   --sidebar-foreground: var(--foreground);
