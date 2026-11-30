@@ -41,6 +41,7 @@ function Notes() {
             <span className="h-1.5 w-1.5 rounded-full bg-success" />
             Github: lukoq
           </div>
+          <p className="text-[16px] text-tertiary">Algorytmy kwantowe: algorytm Simona – przykład i omówienie</p>
           <div className="w-full text-left prose prose-invert max-w-none markdown-body">
             <ReactMarkdown 
               remarkPlugins={[remarkMath, remarkGfm]} 
