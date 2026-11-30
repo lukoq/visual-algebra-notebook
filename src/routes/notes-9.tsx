@@ -36,11 +36,7 @@ function Notes() {
     <div className="mx-auto w-full max-w-7xl px-4 py-8 sm:px-6 lg:px-10">
       {content ? (
         <>
-          <div className="mb-2 inline-flex items-center gap-2 rounded-full border border-border bg-card/50 px-3 py-1 text-[11px] uppercase tracking-widest text-muted-foreground">
-            <span className="h-1.5 w-1.5 rounded-full bg-success" />
-            Github: lukoq
-          </div>
-          <p className="text-[16px] text-tertiary">Kryptografia: łamanie RSA, tożsamość Bézouta</p>
+          <p className="text-[16px] text-tertiary pb-3">Kryptografia: łamanie RSA, tożsamość Bézouta</p>
           <div className="w-full text-left prose prose-invert max-w-none markdown-body">
             <ReactMarkdown remarkPlugins={[remarkMath]} rehypePlugins={[rehypeKatex]}>{content}</ReactMarkdown>
           </div>
