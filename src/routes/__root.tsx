@@ -202,9 +202,9 @@ function AppHeader() {
           href="https://github.com/lukoq"
           target="_blank"
           rel="noopener noreferrer"
-          className="text-sm hover:underline underline-offset-4"
+          className="text-tertiary hover:underline underline-offset-4"
         >
-          /github.com/lukoq
+          github.com/lukoq
         </a>
       </div>
 

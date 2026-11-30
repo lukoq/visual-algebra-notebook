@@ -14,17 +14,13 @@ export function ThemeToggle({ className }: { className?: string }) {
   useEffect(() => setMounted(true), []);
 
   return (
-    <Button
-      type="button"
-      variant="ghost"
-      size="icon"
-      onClick={toggleTheme}
-      aria-label={mounted ? (theme === "dark" ? t.theme.toLight : t.theme.toDark) : t.theme.toggle}
-      title={mounted ? (theme === "dark" ? t.theme.toLight : t.theme.toDark) : t.theme.toggle}
-      className={cn("text-muted-foreground hover:bg-primary/10 hover:text-primary", className)}
-    >
-      <Sun className="h-4 w-4 dark:hidden" />
-      <Moon className="hidden h-4 w-4 dark:block" />
-    </Button>
+    <button
+  type="button"
+  onClick={toggleTheme}
+  className={cn("cursor-pointer text-sm text-tertiary hover:underline underline-offset-4 bg-transparent border-0 p-0", className)}
+>
+  <p className="dark:hidden">Wyłącz światło</p>
+  <p className="hidden dark:inline">Włącz światło</p>
+</button>
   );
 }
