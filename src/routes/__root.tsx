@@ -215,7 +215,7 @@ function AppHeader() {
     <header className="sticky top-0 z-20 flex h-14 items-center gap-1 border-b border-border bg-background/70 px-4 backdrop-blur-md">
       <div className="flex items-center gap-3">
         <Link 
-          to="/notes-10" 
+          to="/notes-1" 
           className="text-sm hover:underline underline-offset-4">
           /notes
         </Link>
