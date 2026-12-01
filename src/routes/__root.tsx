@@ -10,7 +10,7 @@ import {
   Scripts,
   ErrorComponentProps,
 } from "@tanstack/react-router";
-import { useEffect, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
@@ -19,8 +19,9 @@ import { AppSidebar } from "@/components/app-sidebar";
 import { PagerNavigator } from "@/components/pager-navigator";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { ThemeProvider, themeInitScript } from "@/hooks/use-theme";
-import { I18nProvider, useI18n } from "@/i18n/I18nProvider";
+import { I18nProvider } from "@/i18n/I18nProvider";
 import { cn } from "@/lib/utils";
+import { DropdownMenu } from "@/components/dropdown";
 
 const NOTE_ROUTES = [
   "/notes-1",
@@ -184,7 +185,32 @@ function RootComponent() {
 }
 
 function AppHeader() {
-  const { t } = useI18n();
+  const [isTocOpen, setIsTocOpen] = useState(false);
+  const tocRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!isTocOpen) return;
+
+    function handleMouseDown(event: MouseEvent) {
+      if (!tocRef.current?.contains(event.target as Node)) {
+        setIsTocOpen(false);
+      }
+    }
+
+    function handleKeyDown(event: KeyboardEvent) {
+      if (event.key === "Escape") {
+        setIsTocOpen(false);
+      }
+    }
+
+    document.addEventListener("mousedown", handleMouseDown);
+    document.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.removeEventListener("mousedown", handleMouseDown);
+      document.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [isTocOpen]);
+
   return (
     <header className="sticky top-0 z-20 flex h-14 items-center gap-1 border-b border-border bg-background/70 px-4 backdrop-blur-md">
       <div className="flex items-center gap-3">
@@ -196,13 +222,23 @@ function AppHeader() {
         <Link 
           to="/" 
           className="text-sm hover:underline underline-offset-4">
-          /info
+          info
         </Link>
+        <div className="relative" ref={tocRef}>
+          <button
+            type="button"
+            onClick={() => setIsTocOpen((open) => !open)}
+            className="text-sm hover:underline underline-offset-4 whitespace-nowrap cursor-pointer"
+          >
+            spis treści
+          </button>
+          {isTocOpen && <DropdownMenu setIsTocOpen={setIsTocOpen} />}
+        </div>
         <a
           href="https://github.com/lukoq"
           target="_blank"
           rel="noopener noreferrer"
-          className="text-tertiary hover:underline underline-offset-4"
+          className="text-sm text-tertiary hover:underline underline-offset-4"
         >
           github.com/lukoq
         </a>
