@@ -13,6 +13,7 @@ import {
 } from "@/components/ui/select";
 import { cn } from "@/lib/utils";
 import { useI18n } from "@/i18n/I18nProvider";
+import 'katex/dist/katex.min.css';
 
 interface Arrow {
   fromX: number;
@@ -51,7 +52,7 @@ export default function HomomorphismMapper() {
   const { t } = useI18n();
   const [n, setN] = useState(6);
   const [m, setM] = useState(6);
-  const [k, setK] = useState("1");
+  const [k, setK] = useState(1);
   const [selectedA, setSelectedA] = useState<number | null>(null);
   const [selectedB, setSelectedB] = useState<number | null>(null);
   const [hoveredX, setHoveredX] = useState<number | null>(null);
@@ -181,104 +182,101 @@ export default function HomomorphismMapper() {
     return { a, b, sumModN, hSum, hA, hB, hSumModM, equal };
   }, [selectedA, selectedB, n, m, h]);
 
+
   return (
+    
     <div className="mx-auto w-full max-w-7xl px-4 py-8 sm:px-6 lg:px-10">
+      <p className="text-[16px] text-tertiary mb-4">Elementy algebry wyższej: homorfizmy, grupy Z<sub>n</sub></p>
       <div className="mb-6 text-left">
         
-        <h1 className="text-gradient truncate text-3xl font-semibold tracking-tight leading-[2.0] sm:text-4xl">
+        <h1 className="text-primary truncate text-3xl font-semibold sm:text-3xl pb-6">
           {t.homomorphisms.title}
         </h1>
         <p className="mt-1 text-sm text-muted-foreground">
-          {t.homomorphisms.description}
+          Sprawdź odwzorowanie homomorficzne między ustalonymi grupami G i H.
         </p>
       </div>
 
-      <div className="mb-6 grid gap-4 sm:grid-cols-3">
-        <Card className="glass-card">
-          <CardHeader className="pb-2">
-            <CardTitle className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
-              {t.homomorphisms.sourceGroup}
+      <div className="flex flex-col gap-4">
+        <div>
+          <div className="pb-2">
+            <CardTitle className="text-xm text-muted-foreground pb-4">
+              • Grupa startowa
             </CardTitle>
-          </CardHeader>
-          <CardContent className="space-y-3">
-            <div className="flex items-center gap-3">
+          </div>
+          <div>
+            <div className="flex gap-3">
+              <div className="font-mono text-xm text-muted-foreground">
+                G = Z<sub>{n}</sub>
+              </div>
               <Slider
                 value={[n]}
                 min={2}
                 max={12}
                 step={1}
                 onValueChange={(v) => setN(v[0])}
-                className="flex-1"
-              />
-              <Input
-                type="number"
-                value={n}
-                readOnly
-                className="w-16 font-mono text-center h-8 pointer-events-none"
+                className="w-128"
               />
             </div>
-            <div className="font-mono text-xs text-muted-foreground">
-              G = {'{'}0, ..., {n - 1}{'}'}
-            </div>
-          </CardContent>
-        </Card>
+          </div>
+        </div>
 
-        <Card className="glass-card">
-          <CardHeader className="pb-2">
-            <CardTitle className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
-              {t.homomorphisms.targetGroup}
+        <div>
+          <div className="pb-2">
+            <CardTitle className="text-xm text-muted-foreground pb-4">
+              • Grupa docelowa
             </CardTitle>
-          </CardHeader>
-          <CardContent className="space-y-3">
-            <div className="flex items-center gap-3">
+          </div>
+          <div>
+            <div className="flex gap-3">
+              <div className="font-mono text-xm text-muted-foreground">
+                H = Z<sub>{m}</sub>
+              </div>
               <Slider
                 value={[m]}
                 min={2}
                 max={12}
                 step={1}
                 onValueChange={(v) => setM(v[0])}
-                className="flex-1"
-              />
-              <Input
-                type="number"
-                value={m}
-                readOnly
-                className="w-16 font-mono text-center h-8 pointer-events-none"
+                className="w-128"
               />
             </div>
-            <div className="font-mono text-xs text-muted-foreground">
-              H = {'{'}0, ..., {m - 1}{'}'}
-            </div>
-          </CardContent>
-        </Card>
+          </div>
+        </div>
 
-        <Card className="glass-card">
-          <CardHeader className="pb-2">
-            <CardTitle className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
-              {t.homomorphisms.mapCoefficient}
+        <hr className="border-t border-border my-2" />
+
+        <div>
+          <div className="pb-2">
+            <CardTitle className="text-xm text-muted-foreground pb-4">
+              • Współczynnik odwzorowania (k)
             </CardTitle>
-          </CardHeader>
-          <CardContent className="space-y-2">
-            <Select value={k} onValueChange={setK}>
-              <SelectTrigger className="h-8">
-                <SelectValue placeholder="k" />
-              </SelectTrigger>
-              <SelectContent>
-                {Array.from({ length: m }, (_, i) => i).map((v) => (
-                  <SelectItem key={v} value={String(v)}>
-                    k = {v}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
-            <div className="font-mono text-xs text-muted-foreground">
+          </div>
+          <div>
+            <div className="flex gap-3 pb-5">
+              <div className="font-mono text-xm text-muted-foreground">
+                k = {k}
+              </div>
+              <Slider
+                value={[k]}
+                min={0}
+                max={m}
+                step={1}
+                onValueChange={(v) => setK(v[0])}
+                className="w-128"
+              />
+            </div>
+
+            <div className="font-mono text-xm text-muted-foreground ">
               h(x) = ({k} &middot; x) mod {m}
             </div>
-          </CardContent>
-        </Card>
+          </div>
+        </div>
+
+        <hr className="border-t border-border my-2" />
       </div>
 
-      <div className="mb-4 flex flex-wrap items-center gap-3">
+      <div className="mb-6 mt-4 flex flex-wrap items-center gap-3">
         <Badge
           className={cn(
             "text-xs px-3 py-1 font-semibold",
@@ -311,7 +309,7 @@ export default function HomomorphismMapper() {
 
       <Card className="glass-card mb-6 overflow-hidden">
         <CardContent className="p-6">
-          <div className="mb-4 text-[11px] font-medium uppercase tracking-wider text-muted-foreground">
+          <div className="text-xm text-muted-foreground pb-4">
             {t.homomorphisms.instructions}
           </div>
 
@@ -321,7 +319,7 @@ export default function HomomorphismMapper() {
           >
             <div className="flex flex-col gap-2.5 py-2">
               <div className="mb-1 text-center font-mono text-xs font-semibold text-muted-foreground">
-                Z<sub>{n}</sub>
+                G
               </div>
               {Array.from({ length: n }, (_, i) => {
                 const isSelected = selectedA === i || selectedB === i;
@@ -336,9 +334,9 @@ export default function HomomorphismMapper() {
                     onMouseEnter={() => setHoveredX(i)}
                     onMouseLeave={() => setHoveredX(null)}
                     className={cn(
-                      "relative z-20 flex h-9 w-14 cursor-pointer items-center justify-center rounded-md border font-mono text-xs transition-all duration-150",
+                      "relative z-20 flex h-9 w-14 cursor-pointer items-center justify-center rounded-[5px] border font-mono text-xs",
                       isSelected
-                        ? "border-primary bg-primary/20 font-bold text-primary ring-1 ring-primary"
+                        ? "border-primary bg-primary/20 font-bold text-primary ring-0 ring-primary"
                         : isHovered
                           ? "border-primary/60 bg-primary/5 text-foreground"
                           : "border-border bg-card text-foreground"
@@ -357,7 +355,7 @@ export default function HomomorphismMapper() {
 
             <div className="flex flex-col gap-2.5 py-2">
               <div className="mb-1 text-center font-mono text-xs font-semibold text-muted-foreground">
-                Z<sub>{m}</sub>
+                H
               </div>
               {Array.from({ length: m }, (_, i) => {
                 const isTargetedByHover =
@@ -374,9 +372,9 @@ export default function HomomorphismMapper() {
                     key={i}
                     data-h-badge={i}
                     className={cn(
-                      "relative z-20 flex h-9 w-14 items-center justify-center rounded-md border font-mono text-xs transition-all duration-150",
+                      "relative z-20 flex h-9 w-14 items-center justify-center rounded-[5px] border font-mono text-xs",
                       isHighlighted
-                        ? "border-primary/80 bg-primary/10 font-semibold text-primary shadow-[0_0_8px_rgba(59,130,246,0.2)]"
+                        ? "border-primary/80 bg-primary/10 font-semibold text-primary shadow-tertiary"
                         : "border-border bg-card text-muted-foreground"
                     )}
                   >
@@ -418,7 +416,7 @@ export default function HomomorphismMapper() {
                   refY="3"
                   orient="auto"
                 >
-                  <polygon points="0 0, 8 3, 0 6" fill="#3b82f6" />
+                  <polygon points="0 0, 8 3, 0 6" fill="var(--color-tertiary)" />
                 </marker>
                 <filter id="arrow-glow">
                   <feGaussianBlur stdDeviation="1.5" result="blur" />
@@ -445,7 +443,7 @@ export default function HomomorphismMapper() {
                     d={`M ${arrow.x1} ${arrow.y1} C ${cx1} ${arrow.y1}, ${cx2} ${arrow.y2}, ${arrow.x2} ${arrow.y2}`}
                     fill="none"
                     stroke={
-                      isHighlighted ? "#3b82f6" : "rgba(140,140,140,0.25)"
+                      isHighlighted ? "var(--color-tertiary)" : "rgba(140,140,140,0.5)"
                     }
                     strokeWidth={isHighlighted ? 2.5 : 1.5}
                     opacity={
@@ -460,8 +458,7 @@ export default function HomomorphismMapper() {
                         ? "url(#arrow-active)"
                         : "url(#arrow-default)"
                     }
-                    filter={isHighlighted ? "url(#arrow-glow)" : undefined}
-                    className="transition-all duration-150"
+                    className="transition-all duration-250"
                   />
                 );
               })}
@@ -473,9 +470,9 @@ export default function HomomorphismMapper() {
       {verifyResult && (
         <Card className="glass-card overflow-hidden">
           <CardHeader className="pb-2">
-            <CardTitle className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
+            <div className="text-xm text-muted-foreground pb-4">
               {t.homomorphisms.verificationTitle}
-            </CardTitle>
+            </div>
           </CardHeader>
           <CardContent>
             <div className="space-y-4">
