@@ -60,7 +60,7 @@ export default function HomomorphismMapper() {
   const [viewBox, setViewBox] = useState({ w: 800, h: 400 });
   const containerRef = useRef<HTMLDivElement>(null);
 
-  const kVal = parseInt(k) || 0;
+  const kVal = k || 0;
 
   const h = useCallback((x: number) => (kVal * x) % m, [kVal, m]);
 
