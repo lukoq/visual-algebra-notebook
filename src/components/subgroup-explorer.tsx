@@ -1,16 +1,42 @@
-import { useState, useMemo } from "react";
-import { Layers, Hash, Divide, Info } from "lucide-react";
+import { useState, useMemo, useEffect, useRef } from "react";
+import { Layers, Hash, Divide, Info, ChevronDown } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Slider } from "@/components/ui/slider";
 import { Input } from "@/components/ui/input";
 import { cn } from "@/lib/utils";
 import { useI18n } from "@/i18n/I18nProvider";
+import { Link } from "@tanstack/react-router";
 
 export default function SubgroupExplorer() {
   const { t } = useI18n(); 
   const [n, setN] = useState(12);
   const [activeDivisor, setActiveDivisor] = useState(3);
+  const [isOrderOpen, setIsOrderOpen] = useState(false);
+  const orderDropdownRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!isOrderOpen) return;
+
+    function handleMouseDown(event: MouseEvent) {
+      if (!orderDropdownRef.current?.contains(event.target as Node)) {
+        setIsOrderOpen(false);
+      }
+    }
+
+    function handleKeyDown(event: KeyboardEvent) {
+      if (event.key === "Escape") {
+        setIsOrderOpen(false);
+      }
+    }
+
+    document.addEventListener("mousedown", handleMouseDown);
+    document.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.removeEventListener("mousedown", handleMouseDown);
+      document.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [isOrderOpen]);
 
   const divisors = useMemo(() => {
     const divs: number[] = [];
@@ -68,110 +94,134 @@ export default function SubgroupExplorer() {
 
   return (
     <div className="mx-auto w-full max-w-7xl px-4 py-8 sm:px-6 lg:px-10">
+      <p className="text-[16px] text-tertiary mb-4">Elementy algebry wyższej: podgrupy, warstwy, generator grupy</p>
       <div className="mb-8 text-left">
         
-        <h1 className="text-gradient truncate text-3xl font-semibold tracking-tight leading-[2.0] sm:text-4xl">
+        <h1 className="text-primary truncate text-3xl font-semibold sm:text-3xl pb-6">
           {t.subgroups.title}
         </h1>
-        <p className="mt-1 text-sm text-muted-foreground">
-          {t.subgroups.description} Z<sub>n</sub>
+        <p className="mt-1 text-xm text-muted-foreground">
+          Ustal grupę główną, wygeneruj podgrupy i oblicz warstwy swojej grupy Z<sub>n</sub>
         </p>
       </div>
 
       <div className="mb-6">
-        <Card className="glass-card">
-          <CardHeader className="pb-2">
-            <CardTitle className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
-              {t.subgroups.globalGroup} &middot; Z<sub>n</sub>
+        <div>
+          <div className="pb-2">
+            <CardTitle className="text-xm text-muted-foreground pb-4">
+              • Grupa główna
             </CardTitle>
-          </CardHeader>
-          <CardContent>
-            <div className="flex items-center gap-4 max-w-xl">
+          </div>
+          <div>
+            <div className="flex gap-3">
+              <div className="font-mono text-xm text-muted-foreground">
+                Z<sub>{n}</sub>
+              </div>
               <Slider
                 value={[n]}
                 min={2}
                 max={32}
                 step={1}
                 onValueChange={(v) => setN(v[0])}
-                className="flex-1"
-              />
-              <Input
-                type="number"
-                value={n}
-                readOnly
-                className="w-16 font-mono text-center h-8 pointer-events-none"
+                className="w-128"
               />
             </div>
-          </CardContent>
-        </Card>
+          </div>
+        </div>
       </div>
 
-      <div className="grid gap-6 lg:grid-cols-12">
+      <hr className="border-t border-border my-2" />
+
+      <div className="flex flex-col gap-4 pt-4">
    
         <div className="lg:col-span-4 space-y-4">
-          <div className="text-xs font-semibold uppercase tracking-wider text-muted-foreground px-1">
-            {t.subgroups.availableSubgroups}
+          <div className="gap-50">
+            <CardTitle className="text-xm text-muted-foreground pb-3">
+              Dostępne podgrupy
+            </CardTitle>
+            <p className="text-xm text-muted-foreground">
+              G = ⟨<i>a</i>⟩ to generator grupy. Są to wszystkie dodatnie dzielniki liczby <i>n</i>. Natomiast |H| = <i>m</i> to po prostu liczba elementów podgrupy H.{" "}
+              <Link
+                to="/notes-2"
+                className="hover:underline underline-offset-4 whitespace-nowrap"
+              >
+                Zobacz więcej.
+              </Link>
+          </p>
           </div>
           
-          <div className="grid gap-2.5">
-            {divisors.map((d) => {
-              const gen = n / d;
-              const isActive = d === currentDivisor;
-              
-              const previewElements = Array.from({ length: d }, (_, i) => (i * gen) % n)
-                .sort((x, y) => x - y)
-                .join(", ");
+          <div className="relative" ref={orderDropdownRef}>
+            <button
+              type="button"
+              onClick={() => setIsOrderOpen((open) => !open)}
+              className="w-100 text-left p-3 border border-border rounded-md bg-background font-mono text-xs cursor-pointer flex justify-between items-center gap-3 hover:border-primary/40"
+            >
+              <div className="flex flex-col gap-2 min-w-0">
+                <div className="flex items-center">
+                  <span className="text-sm text-foreground">
+                    H = {"{"}{subgroupH.elements.join(", ")}{"}"} 
+                  </span>
+                </div>
+                <div className="text-muted-foreground text-xs">
+                  G = ⟨{subgroupH.generator}⟩, |H| = {currentDivisor}
+                </div>
+              </div>
+              <ChevronDown className="h-4 w-4 shrink-0 text-muted-foreground" />
+            </button>
 
-              return (
-                <button
-                  key={d}
-                  onClick={() => setActiveDivisor(d)}
-                  className={cn(
-                    "w-full text-left p-3.5 rounded-xl border font-mono text-xs transition-all duration-150 cursor-pointer relative overflow-hidden",
-                    isActive
-                      ? "bg-primary/25 shadow-[0_0_12px_rgba(59,130,246,0.1)]"
-                      : "border-border bg-card hover:border-primary/40 hover:bg-primary/5"
-                  )}
-                >
-                  <div className="flex justify-between items-center mb-1.5">
-                    <span className="font-bold text-sm text-foreground">
-                      {t.subgroups.orderH} = {d}
-                    </span>
-                    <Badge variant="outline" className="font-sans text-[10px] uppercase tracking-wide">
-                      {t.subgroups.generator}: {gen}
-                    </Badge>
-                  </div>
-                  <div className="text-muted-foreground truncate text-[11px]">
-                    H = {"{"}{previewElements}{"}"}
-                  </div>
-                </button>
-              );
-            })}
+            {isOrderOpen && (
+              <div className="absolute top-full left-0 z-30 min-w-64 flex flex-col border border-border bg-background text-sm divide-y divide-border">
+                {divisors.map((d) => {
+                  const gen = n / d;
+                  const isActive = d === currentDivisor;
+
+                  return (
+                    <button
+                      key={d}
+                      type="button"
+                      onClick={() => {
+                        setActiveDivisor(d);
+                        setIsOrderOpen(false);
+                      }}
+                      className={cn(
+                        "py-2 px-3 text-left font-mono text-xs hover:underline underline-offset-4 cursor-pointer whitespace-nowrap",
+                        isActive ? "font-bold text-foreground" : "text-muted-foreground"
+                      )}
+                    >
+                      |H| = {d} · ⟨{gen}⟩
+                    </button>
+                  );
+                })}
+              </div>
+            )}
           </div>
         </div>
 
-        <div className="lg:col-span-8 space-y-6">
+        <hr className="border-t border-border my-2" />
 
+        <div>
           <div className="space-y-3">
-            <div className="text-xs font-semibold uppercase tracking-wider text-muted-foreground px-1">
-              {t.subgroups.completePartition.replace("{n}", String(n)).replace("{index}", String(indexGtoH))}
+            <div>
+              <CardTitle className="text-xm text-muted-foreground pb-3">
+                Warstwy
+              </CardTitle>
+              <div className="text-xm text-muted-foreground">
+                Podział na {indexGtoH} warstwy względem podgrupy H. Razem zawierają wszystkie elementy grupy Z<sub>n</sub>
+              </div>
             </div>
 
-            <div className="space-y-3">
+            <div className="space-y-3 pt-4">
               {cosetsData.map((coset) => {
                 const currentRep = customReps[coset.defaultRep] ?? coset.defaultRep;
 
                 return (
                   <div
                     key={coset.defaultRep}
-                    className="border border-border bg-card p-4 rounded-xl flex flex-col sm:flex-row sm:items-center justify-between gap-4 transition-all hover:border-border/80"
+                    className="pb-4 flex flex-col sm:flex-row gap-4"
                   >
                     <div className="space-y-1 text-left min-w-[120px]">
-                      <div className="font-mono text-sm font-bold text-primary">
+                      <div className="font-mono text-xl font-bold text-primary">
                         {currentRep} + H
-                      </div>
-                      <div className="text-[10px] text-muted-foreground font-sans uppercase tracking-wider">
-                        {t.subgroups.cosetBox}
                       </div>
                     </div>
 
