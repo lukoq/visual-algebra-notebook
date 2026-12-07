@@ -103,7 +103,6 @@ export function ModuloClock({ n, g, onSelect }: ModuloClockProps) {
           />
         )}
 
-        {/* Hand from center to current point */}
         {g !== null && (
           <line
             x1={cx}
@@ -117,10 +116,8 @@ export function ModuloClock({ n, g, onSelect }: ModuloClockProps) {
           />
         )}
 
-        {/* Center dot */}
         <circle cx={cx} cy={cy} r={5} fill="oklch(0.95 0.02 90)" />
 
-        {/* Number nodes */}
         {points.map((p) => {
           const isVisited = visited.includes(p.i);
           const isCurrent = p.i === currentIdx && g !== null;
@@ -137,13 +134,8 @@ export function ModuloClock({ n, g, onSelect }: ModuloClockProps) {
                 cx={p.x}
                 cy={p.y}
                 r={isCurrent ? 22 : isSelected ? 20 : 16}
-                fill={
-                  isSelected
-                    ? "oklch(0.90 0.025 90)"
-                    : isVisited
-                    ? "oklch(0.65 0.00 170)"
-                    : "var(--card)"
-                }
+                fill="var(--color-background)"
+                
                 stroke={
                   isZero
                     ? "oklch(0.78 0.16 78)" 
@@ -152,7 +144,6 @@ export function ModuloClock({ n, g, onSelect }: ModuloClockProps) {
                     : "var(--border)"
                 }
                 strokeWidth={isCurrent || isZero ? 2 : 1}
-                style={{ transition: "all 240ms" }}
                 filter={isCurrent ? "url(#glow)" : undefined}
               />
               <text
@@ -164,8 +155,8 @@ export function ModuloClock({ n, g, onSelect }: ModuloClockProps) {
                 fontWeight={isSelected || isCurrent ? 700 : 500}
                 fill={
                   isSelected
-                    ? "oklch(0.20 0.015 90)"
-                    : "var(--foreground)"
+                    ? "var(--color-foreground)"
+                    : "var(--color-foreground)"
                 }
                 style={{ pointerEvents: "none", fontFamily: "var(--font-mono)" }}
               >
